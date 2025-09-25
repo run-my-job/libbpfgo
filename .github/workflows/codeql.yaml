@@ -1,19 +1,10 @@
 name: "CodeQL"
 
-on:
-  push:
-    branches:
-      - "main"
-      - "v*.*.*"
-  pull_request:
-    branches:
-      - "main"
-      - "v*.*.*"
-
+on: push
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     permissions:
       security-events: write
       packages: read
@@ -30,24 +21,24 @@ jobs:
             build-mode: autobuild
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Install dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y libelf-dev clang make gcc pkg-config
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libelf-dev clang make gcc pkg-config
 
-    - name: Update submodules
-      run: git submodule update --init --recursive
+      - name: Update submodules
+        run: git submodule update --init --recursive
 
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@v3
-      with:
-        languages: ${{ matrix.language }}
-        build-mode: ${{ matrix.build-mode }}
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
 
-    - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@v3
-      with:
-        category: "/language:${{matrix.language}}"
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{matrix.language}}"
